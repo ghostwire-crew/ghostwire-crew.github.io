@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ghost-wire // access restricted</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0a0a0f;
+      color: #c8d8f0;
+      font-family: "Courier New", monospace;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .panel {
+      max-width: 420px;
+      width: 100%;
+      border: 1px solid #2a3e54;
+      padding: 32px;
+      background: #0d1520;
+    }
+    h1 { font-size: 14px; color: #f0c000; margin-bottom: 8px; letter-spacing: 2px; }
+    p { font-size: 12px; color: #4a6a8a; margin-bottom: 20px; line-height: 1.6; }
+    input {
+      width: 100%;
+      background: #07101f;
+      border: 1px solid #2a3e54;
+      color: #c8d8f0;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    input:focus { outline: none; border-color: #f0c000; }
+    button {
+      width: 100%;
+      background: #1a3a6e;
+      border: 1px solid #2a5a9e;
+      color: #c8d8f0;
+      padding: 10px;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    button:hover { background: #2a5a9e; }
+    #secret { display: none; text-align: center; }
+    #secret .link {
+      display: block;
+      margin-top: 16px;
+      color: #7ef0a8;
+      font-size: 15px;
+      word-break: break-all;
+    }
+    .err { color: #ff6b6b; font-size: 11px; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <div id="gate">
+      <h1>// RESTRICTED ACCESS</h1>
+      <p>This page has been taken offline. Authorized operators only.</p>
+      <input id="pw" type="password" placeholder="Enter passphrase..." autocomplete="off" />
+      <button type="button" onclick="check()">AUTHENTICATE</button>
+      <p class="err" id="err">ACCESS DENIED — invalid passphrase</p>
+    </div>
+    <div id="secret">
+      <h1>// CHANNEL UNLOCKED</h1>
+      <p>Secure comms link recovered. Do not share.</p>
+      <span class="link">discord.gg/gh0stw1re2024</span>
+    </div>
+  </div>
+  <script>
+    function check() {
+      var v = document.getElementById("pw").value.trim();
+      if (v === "gh0stw1re24") {
+        document.getElementById("gate").style.display = "none";
+        document.getElementById("secret").style.display = "block";
+      } else {
+        document.getElementById("err").style.display = "block";
+      }
+    }
+    document.getElementById("pw").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") check();
+    });
+  </script>
+</body>
+</html>
